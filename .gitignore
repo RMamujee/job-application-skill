@@ -1,0 +1,17 @@
+# Personal files: never commit these
+profile.md
+config.json
+tracker.csv
+*.pdf
+*.docx
+letter*.json
+row*.json
+*service-account*.json
+*credentials*.json
+.env
+
+# Tooling
+node_modules/
+__pycache__/
+.omc/
+.claude/
