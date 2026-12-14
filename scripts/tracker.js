@@ -77,7 +77,11 @@ const sheet = {
 };
 
 const backend = t.google_sheet_id ? sheet : csv;
-const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+// Company and role names come from web pages. A cell that starts with = + - @ (or a tab or
+// carriage return) would run as a formula in a spreadsheet, so store it as text instead.
+const safeCell = v => { const s = String(v ?? ''); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; };
+const norm = v => String(v || '').replace(/^'/, '').trim().toLowerCase();
+const same = (a, b) => norm(a) === norm(b);
 
 (async () => {
   const [cmd, arg] = process.argv.slice(2);
@@ -86,8 +90,9 @@ const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').
     for (const r of rows) console.log(`${r[0] || ''} | ${r[1] || ''} | ${r[3] || ''} | ${r[4] || ''}`);
     console.log(`${rows.length} application(s) logged`);
   } else if (cmd === 'add' && arg) {
-    const row = JSON.parse(fs.readFileSync(arg, 'utf8'));
-    if (!Array.isArray(row) || row.length !== HEADER.length) throw new Error(`row.json must be an array of ${HEADER.length} values: ${HEADER.join(', ')}`);
+    const input = JSON.parse(fs.readFileSync(arg, 'utf8'));
+    if (!Array.isArray(input) || input.length !== HEADER.length) throw new Error(`row.json must be an array of ${HEADER.length} values: ${HEADER.join(', ')}`);
+    const row = input.map(safeCell);
     const rows = await backend.rows();
     if (rows.some(r => same(r[0], row[0]) && same(r[1], row[1]))) { console.log('already logged:', row[0], '|', row[1]); return; }
     await backend.add(row);
