@@ -8,6 +8,11 @@ description: Find internships on Handshake and apply to them in the user's own C
 This skill applies to internships for the user. It works in the user's logged-in Chrome through
 the Claude in Chrome extension, so it sees Handshake and employer portals the way the user does.
 
+All paths in this file (`scripts/...`, `profile.md`, `config.json`) are relative to the folder
+that contains this SKILL.md. Run the commands from that folder, or use absolute paths; the
+session's working directory is usually somewhere else. Where a command says `python`, use
+whichever launcher exists on the machine (`python3` on macOS and Linux, `py` on Windows).
+
 Everything personal lives in two files in this folder that are never committed:
 
 - `profile.md`: the user's standard answers (contact details, school, graduation year, work
@@ -108,7 +113,7 @@ Portal parsers repeat the same kinds of mistakes. After any resume autofill, che
 - Description fields: the first bullet usually loses its marker and the rest keep an odd
   symbol. Rewrite each description so every bullet starts with "• " on its own line.
 
-If a portal caps the number of work entries, keep the most relevant paid or founder roles.
+If a portal caps the number of work entries, keep the entries most relevant to the role.
 
 ## Cover letters
 

@@ -18,14 +18,14 @@ answers to the last section as you give them.
 ## Education
 
 - School: Example State University (enter under "Other" if not listed)
-- Degree and major: Bachelor of Arts, Economics
+- Degree and major: Bachelor of Science, Mechanical Engineering
 - GPA: 3.50 / 4.0
-- Start date: September 2025
-- Current year: sophomore
+- Start date: August 2023
+- Current year: junior
 
 ## Graduation year and resumes
 
-- Default graduation date: June 2029
+- Default graduation date: May 2027
 - Rule for a different year: none
   (Only add a second graduation date here if it is true for you, for example if you can
   graduate a year early. Claude uses exactly what is written here and nothing else.)
@@ -45,13 +45,13 @@ answers to the last section as you give them.
 - How did you hear about us: Handshake; if not offered, a campus or university option, else "Other"
 - Willing to relocate: yes
 - Willing to travel if the role requires it: yes
-- Can commit to the full program dates: yes (flag any overlap with my school term, which ends: mid-June)
-- When a form offers several start dates: pick the later one
+- Can commit to the full program dates: yes (flag any overlap with my school term, which ends: early May)
+- When a form offers several start dates: ask me
 - Office preference when asked: no preference
 - Salary expectation: the posted rate when one is posted; otherwise "Negotiable" (numeric fields: ask me)
 - Previously employed by the company: no (ask me if unsure)
 - Languages: English (fluent)
-- Skills to select in skills pickers: Microsoft Excel, PowerPoint
+- Skills to select in skills pickers: MATLAB, SolidWorks
 - Standardized test scores (SAT/ACT): ask me
 - Consent to optional interview recording or AI-assisted resume review: ask me
 
@@ -77,9 +77,9 @@ Write an answer or "decline to answer" for each.
 
 ## Search preferences (for autonomous mode)
 
-- Season: Summer 2027
-- Fields: finance, strategy, consulting, analytics, operations
-- Locations: anywhere in the U.S., including remote
+- Season: next summer
+- Fields: mechanical design, manufacturing, product engineering
+- Locations: Midwest, or remote
 - Skip: unpaid roles, commission-only sales
 
 ## Learned answers

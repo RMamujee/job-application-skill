@@ -4,10 +4,10 @@ config.json
 tracker.csv
 *.pdf
 *.docx
-letter*.json
-row*.json
-*service-account*.json
-*credentials*.json
+# Any JSON other than the two shipped files (letters, tracker rows, service-account keys)
+*.json
+!config.example.json
+!package.json
 .env
 
 # Tooling

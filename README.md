@@ -76,9 +76,10 @@ or paste job links:
 | `config.json` | Your name and contact line for cover letters, output folder, tracker settings | No (git-ignored) |
 | `tracker.csv` | Your application log | No (git-ignored) |
 
-Cover letter PDFs go to the `output_dir` in `config.json`, outside this folder. PDFs, Word
-files and service-account keys inside this folder are git-ignored as well. If you fork this
-repository, check `git status` before you push.
+Cover letter PDFs go to the `output_dir` in `config.json`, outside this folder. Every JSON
+file in this folder other than the two shipped ones is git-ignored, along with PDFs and Word
+files. Keep resumes and service-account keys outside this folder anyway, and check
+`git status` before you push a fork.
 
 ## Optional: track applications in a Google Sheet
 
@@ -103,6 +104,9 @@ New applications are inserted at row 2, newest first.
 | `node scripts/tracker.js add row.json` | Log one application; refuses duplicates |
 | `python scripts/make_cover_letter.py letter.json` | Render a one-page cover letter PDF |
 | `python scripts/merge_pdfs.py out.pdf a.pdf b.pdf` | Merge a resume and letter into one file |
+
+Run them from the skill folder. On Windows use `py` in place of `python`; on macOS and Linux
+use `python3` if `python` is not available.
 
 ## A note on honesty
 
