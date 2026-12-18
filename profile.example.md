@@ -29,7 +29,7 @@ answers to the last section as you give them.
 - Rule for a different year: none
   (Only add a second graduation date here if it is true for you, for example if you can
   graduate a year early. Claude uses exactly what is written here and nothing else.)
-- Resume files (full paths):
+- Resume files (must be PDFs; write full paths that start with a drive letter or `~`):
   - Default: C:/Users/you/Documents/Resumes/Jane Doe Resume.pdf
 - Transcript file: none (Claude asks when a form wants one)
 
@@ -42,7 +42,7 @@ answers to the last section as you give them.
 
 ## Standard answers
 
-- How did you hear about us: Handshake; if not offered, a campus or university option, else "Other"
+- How did you hear about us: the site where I found the role; if not offered, a campus or university option, else "Other"
 - Willing to relocate: yes
 - Willing to travel if the role requires it: yes
 - Can commit to the full program dates: yes (flag any overlap with my school term, which ends: early May)
@@ -81,6 +81,15 @@ Write an answer or "decline to answer" for each.
 - Fields: mechanical design, manufacturing, product engineering
 - Locations: Midwest, or remote
 - Skip: unpaid roles, commission-only sales
+- Job sources, in the order to search them (delete the ones you do not use, add your own):
+  - Handshake (needs a school account): yes
+  - LinkedIn Jobs: yes
+  - Company career sites to check directly: none
+  - Other job boards I am signed in to: none
+
+## This machine
+
+- Python command: (Claude fills this in during setup, for example `py -3`)
 
 ## Learned answers
 

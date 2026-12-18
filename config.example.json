@@ -1,11 +1,6 @@
 {
   "name": "Jane Doe",
   "contact_line": "City, ST | (555) 555-0100 | jane.doe@example.com | linkedin.com/in/janedoe",
-  "output_dir": "C:/Users/you/Downloads",
-  "tracker": {
-    "csv_path": "tracker.csv",
-    "google_sheet_id": "",
-    "google_sheet_tab": "Main",
-    "google_service_account_key": ""
-  }
+  "output_dir": "~/Downloads",
+  "tracker_csv": "tracker.csv"
 }

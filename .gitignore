@@ -1,17 +1,24 @@
 # Personal files: never commit these
-profile.md
 config.json
 tracker.csv
+profile*.md
+!profile.example.md
+*.csv
+*.tmp
+*.bak
+*.xls*
 *.pdf
-*.docx
-# Any JSON other than the two shipped files (letters, tracker rows, service-account keys)
+*.doc*
+*.rtf
+*.png
+*.jpg
+*.jpeg
+# Any JSON other than the shipped example (letters, tracker rows)
 *.json
 !config.example.json
-!package.json
 .env
 
 # Tooling
-node_modules/
 __pycache__/
 .omc/
 .claude/

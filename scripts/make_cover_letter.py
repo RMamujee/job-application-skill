@@ -4,37 +4,45 @@ Usage: python scripts/make_cover_letter.py letter.json
 
 letter.json keys:
   company      "Acme Corp"
-  role         "Finance Intern"            (optional, not printed)
+  role         "Finance Intern"            (optional, used in the file name, not printed)
   team_line    "University Recruiting"     (optional second address line)
   salutation   "Dear Acme Recruiting Team,"
   date         "January 5, 2027"           (optional, defaults to today)
   paragraphs   ["...", "..."]
 
 Name, contact line and output folder come from config.json. Writes
-<output_dir>/<Name>_Cover_Letter_<Company>_<YYYY-MM-DD>.pdf and exits non-zero if the letter
+<output_dir>/<Name>_Cover_Letter_<Company>_<Role>_<YYYY-MM-DD>.pdf and exits non-zero if the letter
 does not fit on one page (shorten the paragraphs and run it again).
 """
 import datetime
 import html
-import json
 import os
 import re
 import sys
+import unicodedata
 
-import fitz  # PyMuPDF
+from _common import load_config, read_input, utf8_console
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-config_path = os.environ.get("INTERNSHIP_SKILL_CONFIG") or os.path.join(ROOT, "config.json")
-if not os.path.exists(config_path):
-    sys.exit(f"no config at {config_path}: copy config.example.json to config.json and fill it in")
-with open(config_path, encoding="utf-8") as f:
-    config = json.load(f)
+utf8_console()
+try:
+    import fitz  # PyMuPDF
+except ImportError:
+    sys.exit("PyMuPDF is not installed. Install it with this Python: -m pip install PyMuPDF")
+
 if len(sys.argv) != 2:
     sys.exit("usage: python scripts/make_cover_letter.py letter.json")
-with open(sys.argv[1], encoding="utf-8") as f:
-    spec = json.load(f)
+config = load_config()
+spec = read_input(sys.argv[1], dict)
+for key in ("company", "salutation"):
+    if not isinstance(spec.get(key), str) or not spec[key].strip():
+        sys.exit(f'letter.json needs "{key}" as text')
+paragraphs = spec.get("paragraphs")
+if not isinstance(paragraphs, list) or not paragraphs or not all(isinstance(p, str) and p.strip() for p in paragraphs):
+    sys.exit('letter.json needs "paragraphs" as a list of text paragraphs')
 
-name = config["name"]
+name = str(config.get("name") or "").strip()
+if not name:
+    sys.exit('config.json needs "name": the applicant\'s full name')
 today = datetime.date.today()
 date = spec.get("date") or f"{today:%B} {today.day}, {today.year}"
 e = html.escape
@@ -72,8 +80,23 @@ if spare < 0:
     sys.exit("letter does not fit on one page: shorten it and run again")
 out.set_metadata({"title": f"{name} Cover Letter", "author": name})
 
-slug = lambda s: re.sub(r"[^A-Za-z0-9]+", "", s)
-out_dir = config.get("output_dir") or ROOT
-path = os.path.join(out_dir, f"{'_'.join(slug(w) for w in name.split())}_Cover_Letter_{slug(spec['company'])}_{today.isoformat()}.pdf")
-out.save(path, garbage=4, deflate=True)
+
+def slug(text):
+    # "Société" becomes "Societe" rather than losing its accented letters.
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^A-Za-z0-9]+", "", plain) or "Letter"
+
+
+out_dir = config["output_dir"]
+os.makedirs(out_dir, exist_ok=True)
+# The role is part of the name so that two roles at one company do not overwrite each other.
+parts = [*(slug(w) for w in name.split()), "Cover", "Letter", slug(spec["company"])]
+if isinstance(spec.get("role"), str) and spec["role"].strip():
+    parts.append(slug(spec["role"])[:40])
+file_name = "_".join(parts + [today.isoformat()]) + ".pdf"
+path = os.path.join(out_dir, file_name)
+try:
+    out.save(path, garbage=4, deflate=True)
+except Exception as err:
+    sys.exit(f"cannot write {path} ({err}): if the file is open in a PDF viewer, close it and run this again")
 print(path.replace(os.sep, "/"), "| 1 page | spare height:", round(spare), "pt")
