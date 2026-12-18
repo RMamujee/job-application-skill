@@ -24,7 +24,7 @@ def expand(path, base=ROOT):
 
 
 def config_path():
-    return os.environ.get("INTERNSHIP_SKILL_CONFIG") or os.path.join(ROOT, "config.json")
+    return os.environ.get("JOB_APPLICATION_SKILL_CONFIG") or os.path.join(ROOT, "config.json")
 
 
 def load_json(path):

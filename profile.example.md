@@ -21,11 +21,11 @@ answers to the last section as you give them.
 - Degree and major: Bachelor of Science, Mechanical Engineering
 - GPA: 3.50 / 4.0
 - Start date: August 2023
-- Current year: junior
+- Status: current student, junior (or: graduated May 2024)
 
 ## Graduation year and resumes
 
-- Default graduation date: May 2027
+- Graduation date (expected or actual): May 2027
 - Rule for a different year: none
   (Only add a second graduation date here if it is true for you, for example if you can
   graduate a year early. Claude uses exactly what is written here and nothing else.)
@@ -40,12 +40,19 @@ answers to the last section as you give them.
 - Needs visa sponsorship now or in the future: no
 - 18 or older: yes
 
+## What I am looking for
+
+- Role types: internships (or: full-time, part-time, co-op, contract; list all that apply)
+- Experience level: student (or: new graduate, or about N years in my field)
+- Currently employed: no (if yes, say whether employers may contact my current employer)
+- Earliest start date: June 2027 (or: two weeks after an offer)
+
 ## Standard answers
 
 - How did you hear about us: the site where I found the role; if not offered, a campus or university option, else "Other"
 - Willing to relocate: yes
 - Willing to travel if the role requires it: yes
-- Can commit to the full program dates: yes (flag any overlap with my school term, which ends: early May)
+- Internships and fixed-term programs, can commit to the full dates: yes (flag any overlap with my school term, which ends: early May)
 - When a form offers several start dates: ask me
 - Office preference when asked: no preference
 - Salary expectation: the posted rate when one is posted; otherwise "Negotiable" (numeric fields: ask me)
@@ -77,7 +84,7 @@ Write an answer or "decline to answer" for each.
 
 ## Search preferences (for autonomous mode)
 
-- Season: next summer
+- Timing: next summer (or: as soon as possible)
 - Fields: mechanical design, manufacturing, product engineering
 - Locations: Midwest, or remote
 - Skip: unpaid roles, commission-only sales

@@ -134,7 +134,7 @@ def check_render():
             json.dump({"name": "Test Applicant", "contact_line": "City, ST", "output_dir": tmp}, f)
         with open(letter, "w", encoding="utf-8") as f:
             json.dump({"company": "Sample Co", "salutation": "Dear Team,", "paragraphs": ["A test paragraph."]}, f)
-        env = dict(os.environ, INTERNSHIP_SKILL_CONFIG=config)
+        env = dict(os.environ, JOB_APPLICATION_SKILL_CONFIG=config)
         script = os.path.join(ROOT, "scripts", "make_cover_letter.py")
         run = subprocess.run(
             [sys.executable, script, letter], env=env, capture_output=True, encoding="utf-8", errors="replace"

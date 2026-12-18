@@ -1,20 +1,21 @@
-# Internship application skill for Claude Code
+# Job application skill for Claude Code
 
-A [Claude Code](https://claude.com/claude-code) skill that finds internships and fills out
+A [Claude Code](https://claude.com/claude-code) skill that finds jobs and internships and fills out
 the applications in your own Chrome browser. You stay in control: Claude shows you each role
 and asks yes or no, fills the whole application, and stops on the final page so that **you**
 click Submit.
 
 It is not tied to one job site. It searches the sources you list (Handshake if your school
 uses it, LinkedIn, company career pages, any other board you are signed in to) and it also
-works from links you paste.
+works from links you paste. It handles whatever kind of role you tell it you want: full-time,
+part-time, internships, co-ops.
 
 ## What it does
 
 1. Searches your job sources for roles that match your preferences and skips anything you
    have already applied to.
 2. Opens each posting in your browser, gives you a short digest (pay, dates, location,
-   deadline, class-year requirement) and asks one yes/no question.
+   deadline, eligibility requirements) and asks one yes/no question.
 3. On yes, fills the application on the job site or on the employer's portal: resume upload,
    a one-page cover letter written from your resume, work history cleanup, screening
    questions. It carries notes for Workday, Greenhouse, iCIMS, Cornerstone, SuccessFactors
@@ -47,22 +48,22 @@ Nothing else: no Node.js, no API keys, no cloud accounts.
 
 **Easiest: let Claude do it.** Open Claude Code and paste:
 
-> Clone https://github.com/RMamujee/internship-application-skill into my Claude Code skills
-> folder as `internship-application` (that is `.claude\skills\internship-application` in my
+> Clone https://github.com/RMamujee/job-application-skill into my Claude Code skills
+> folder as `job-application` (that is `.claude\skills\job-application` in my
 > user folder), then read its SKILL.md and do the first-run setup with me.
 
 **Or by hand,** in PowerShell:
 
 ```powershell
-git clone https://github.com/RMamujee/internship-application-skill "$env:USERPROFILE\.claude\skills\internship-application"
+git clone https://github.com/RMamujee/job-application-skill "$env:USERPROFILE\.claude\skills\job-application"
 ```
 
 No git? Use **Code > Download ZIP** on GitHub and extract it so that `SKILL.md` sits directly
-inside `C:\Users\<you>\.claude\skills\internship-application`.
+inside `C:\Users\<you>\.claude\skills\job-application`.
 
 Then restart Claude Code and say:
 
-> set up the internship application skill
+> set up the job application skill
 
 ### What setup does
 
@@ -72,7 +73,8 @@ Claude walks you through it and asks before installing anything:
 2. Creates your personal files `profile.md` and `config.json` from the examples, and installs
    PyMuPDF if it is missing.
 3. Reads your resume PDF, pre-fills your profile from it, and asks you for the rest: contact
-   details, school, work authorization, standard answers, which job sites to search.
+   details, education, the kind of role you want, work authorization, standard answers,
+   which job sites to search.
 4. Checks that Chrome is connected.
 5. Runs a self-check and repeats until every line says `OK`.
 
@@ -85,21 +87,21 @@ py scripts\check_setup.py
 ### macOS and Linux
 
 The skill has only been tested on Windows. The same steps should work with the skills folder
-at `~/.claude/skills/internship-application` and `python3` in place of `py`.
+at `~/.claude/skills/job-application` and `python3` in place of `py`.
 
 ## Use
 
-> apply to internships
+> apply to jobs
 
 or paste job links:
 
-> internship application: https://example.com/careers/jobs/1234567
+> job application: https://example.com/careers/jobs/1234567
 
 ## Your personal files
 
 | File | What it holds | Committed? |
 | --- | --- | --- |
-| `profile.md` | Your contact details, school, work authorization, demographic answers, resume paths, job sources and search preferences | No (git-ignored) |
+| `profile.md` | Your contact details, education, the kind of role you want, work authorization, demographic answers, resume paths, job sources and search preferences | No (git-ignored) |
 | `config.json` | Your name and contact line for cover letters, output folder, tracker file | No (git-ignored) |
 | `tracker.csv` | Your application log | No (git-ignored) |
 
@@ -133,7 +135,7 @@ If `py` is not found, use `python` (or `python3` on macOS and Linux).
 - **Claude says the browser tools are missing:** install the Claude in Chrome extension,
   then type `/chrome` in Claude Code.
 - **Claude does not recognise the skill:** check that `SKILL.md` is directly inside
-  `.claude\skills\internship-application` (not one folder deeper), then restart Claude Code.
+  `.claude\skills\job-application` (not one folder deeper), then restart Claude Code.
 
 ## Being a good applicant
 
